@@ -141,6 +141,11 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
+        $U/_hello_test\
+        $U/_thread_test\
+	$U/_thread_test2\
+        $U/_thread_test3\
+	$U/_heap_simple\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

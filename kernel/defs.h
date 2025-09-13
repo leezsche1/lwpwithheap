@@ -106,6 +106,9 @@ void            yield(void);
 int             either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);
+int             thread_create(void* (*start_routine)(void*), void* args, int args_size);
+void            thread_exit(int status);
+int             thread_join(int thread_id);
 
 // swtch.S
 void            swtch(struct context*, struct context*);

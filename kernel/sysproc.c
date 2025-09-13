@@ -7,6 +7,52 @@
 #include "proc.h"
 
 uint64
+sys_thread_create(void)
+{
+  uint64 start_routine, args;
+  int args_size;
+  
+  argaddr(0, &start_routine);
+  //printf("[sys_thread_create] start_routine=0x%lx\n", start_routine); 
+  argaddr(1, &args);
+  argint(2, &args_size);
+
+  char kbuf[256];
+  if(args_size > sizeof(kbuf))
+    return -1;
+  if(copyin(myproc()->pagetable, kbuf, args, args_size) < 0)
+    return -1;
+
+  return thread_create((void*)start_routine, kbuf, args_size);
+}
+
+uint64
+sys_thread_exit(void)
+{
+  int status;
+  argint(0, &status);
+  thread_exit(status);
+  return 0;
+}
+
+uint64
+sys_thread_join(void)
+{
+  int tid;
+  argint(0, &tid);
+
+  return thread_join(tid);
+}
+
+
+uint64
+sys_hello(void)
+{
+  printf("hello, world\n");
+  return 0;
+}
+
+uint64
 sys_exit(void)
 {
   int n;

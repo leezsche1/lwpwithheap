@@ -36,3 +36,9 @@ entry("getpid");
 entry("sbrk");
 entry("sleep");
 entry("uptime");
+entry("hello");
+entry("thread_create");
+entry("thread_exit");
+entry("thread_join");
+
+

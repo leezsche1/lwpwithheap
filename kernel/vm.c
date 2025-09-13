@@ -145,7 +145,6 @@ mappages(pagetable_t pagetable, uint64 va, uint64 size, uint64 pa, int perm)
 {
   uint64 a, last;
   pte_t *pte;
-
   if((va % PGSIZE) != 0)
     panic("mappages: va not aligned");
 
@@ -287,6 +286,7 @@ freewalk(pagetable_t pagetable)
       freewalk((pagetable_t)child);
       pagetable[i] = 0;
     } else if(pte & PTE_V){
+      printf("freewalk: leaf at pte idx %d, pte=0x%lx, va_offset=0x%lx\n", i, (unsigned long)pte, (unsigned long)i * PGSIZE);
       panic("freewalk: leaf");
     }
   }
@@ -363,12 +363,16 @@ copyout(pagetable_t pagetable, uint64 dstva, char *src, uint64 len)
 
   while(len > 0){
     va0 = PGROUNDDOWN(dstva);
-    if(va0 >= MAXVA)
+    if(va0 >= MAXVA){
+      //printf("first\n");
       return -1;
+    }
     pte = walk(pagetable, va0, 0);
     if(pte == 0 || (*pte & PTE_V) == 0 || (*pte & PTE_U) == 0 ||
-       (*pte & PTE_W) == 0)
-      return -1;
+       (*pte & PTE_W) == 0){
+       //printf("second\n");
+       return -1;
+    }
     pa0 = PTE2PA(*pte);
     n = PGSIZE - (dstva - va0);
     if(n > len)

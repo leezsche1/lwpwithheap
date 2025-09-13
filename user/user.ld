@@ -2,10 +2,11 @@ OUTPUT_ARCH( "riscv" )
 
 SECTIONS
 {
- . = 0x0;
+ . = 0x0000;
  
   .text : {
-    *(.text .text.*)
+    KEEP(*(.text))
+    KEEP(*(.text.*))
   }
 
   .rodata : {

@@ -1,3 +1,6 @@
+#define NUM_STACK 8
+
+
 // Saved registers for kernel context switches.
 struct context {
   uint64 ra;
@@ -81,9 +84,25 @@ struct trapframe {
 
 enum procstate { UNUSED, USED, SLEEPING, RUNNABLE, RUNNING, ZOMBIE };
 
+struct threadStack{
+  uint64 stsz;
+  uint64 stbase;
+  int used;
+};
+
+typedef struct threadStack threadStack;
+
 // Per-process state
 struct proc {
   struct spinlock lock;
+  struct spinlock stacklock;
+
+  int isThread;
+  struct proc *tParent;
+  struct threadStack threadStack[NUM_STACK];
+  int thread_id;
+  int thread_parent_id;
+  struct threadStack tstack;
 
   // p->lock must be held when using these:
   enum procstate state;        // Process state

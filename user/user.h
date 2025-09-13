@@ -22,6 +22,10 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+int hello(void);
+int thread_create(void *(*)(void*), void *, int);
+void thread_exit(int);
+int thread_join(int);
 
 // ulib.c
 int stat(const char*, struct stat*);
